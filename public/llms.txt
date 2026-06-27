@@ -1,0 +1,29 @@
+# Arjun Agnihotri
+
+> Arjun Agnihotri builds web development, app development, custom software, and AI automation systems for businesses in Kanpur, Lucknow, and Delhi, India. Engineering-led approach: custom architecture, fixed-scope pricing, direct access to the engineer building the system.
+
+## Services
+
+- [Web Development](https://www.arjunagnihotri.com/services/web-development): Server-rendered, SEO-optimized websites built on Next.js.
+- [App Development](https://www.arjunagnihotri.com/services/app-development): Native and cross-platform mobile apps for iOS and Android.
+- [Custom Software Solutions](https://www.arjunagnihotri.com/services/custom-software-solutions): ERP, internal tools, and business-logic systems.
+- [AI Automation & AI Solutions](https://www.arjunagnihotri.com/services/ai-automation): Automated workflows, internal copilots, and document/data pipelines.
+- [SEO & Brand Boost](https://www.arjunagnihotri.com/services/seo-brand-boost): Technical SEO and local search engineering.
+- [Graphic Design](https://www.arjunagnihotri.com/services/graphic-design): Logo design, brand identity, social media creatives, and print design.
+
+## Locations Served
+
+- [Kanpur](https://www.arjunagnihotri.com/locations/kanpur) — primary base of operations.
+- [Lucknow](https://www.arjunagnihotri.com/locations/lucknow)
+- [Delhi](https://www.arjunagnihotri.com/locations/delhi)
+
+## Other Resources
+
+- [Portfolio / Case Studies](https://www.arjunagnihotri.com/portfolio)
+- [Blog](https://www.arjunagnihotri.com/blog)
+- [Start a Project / Contact](https://www.arjunagnihotri.com/inquiry)
+
+## Contact
+
+- Phone: +91-7007448965
+- Email: arjunagnihotri14a@gmail.com

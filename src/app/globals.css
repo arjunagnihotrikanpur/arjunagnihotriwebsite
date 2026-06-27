@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* Light is now the default brand experience. Dark is the explicit
+   override, toggled via ThemeToggle.tsx + the blocking script in
+   layout.tsx (sets data-theme="dark" before first paint if that's what
+   was last chosen, so there's no flash). Same token names either way —
+   every existing bg-ink / text-paper / border-line class re-themes
+   automatically, no component changes needed. */
+:root {
+  --ink: #faf8f2;
+  --ink-soft: #f2eee2;
+  --surface: #ffffff;
+  --surface-alt: #f5f1e6;
+  --line: #e1dccb;
+  --line-strong: #cdc6ad;
+  --paper: #1a1814;
+  --muted: #6b6657;
+  --muted-dim: #9b9684;
+  --gold: #c8932a;
+  --gold-bright: #dca53a;
+  --gold-dim: #8a6a1e;
+  --data-blue: #3e6b8c;
+  --noise-dot: rgba(26, 24, 20, 0.05);
+}
+
+:root[data-theme="dark"] {
+  --ink: #0b0b0d;
+  --ink-soft: #111114;
+  --surface: #15151a;
+  --surface-alt: #1c1c22;
+  --line: #2a2a2e;
+  --line-strong: #3a3a40;
+  --paper: #f4f1e8;
+  --muted: #948f82;
+  --muted-dim: #5f5c54;
+  --gold: #e3b341;
+  --gold-bright: #f0c860;
+  --gold-dim: #9c7a2a;
+  --data-blue: #7c9cb8;
+  --noise-dot: rgba(244, 241, 232, 0.035);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-muted-dim: var(--muted-dim);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-dim: var(--gold-dim);
+  --color-data-blue: var(--data-blue);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-mono-plex);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-sans);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: #0b0b0d;
+  }
+
+  /* Respect reduced motion everywhere */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Visible keyboard focus */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mono-label {
+    font-family: var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+  }
+
+  .hairline {
+    border-top: 1px solid var(--line);
+  }
+
+  .bg-noise {
+    background-image: radial-gradient(circle at 1px 1px, var(--noise-dot) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
