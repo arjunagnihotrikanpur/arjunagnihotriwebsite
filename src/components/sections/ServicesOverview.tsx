@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { Globe, Smartphone, Boxes, Bot, TrendingUp, Palette, ArrowUpRight } from "lucide-react";
+import {
+  Globe,
+  Smartphone,
+  Boxes,
+  Bot,
+  TrendingUp,
+  Palette,
+  ArrowUpRight,
+} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -20,7 +28,7 @@ export function ServicesOverview() {
       <Reveal>
         <Eyebrow>What We Build</Eyebrow>
         <h2 className="text-balance mt-4 max-w-2xl font-display text-3xl font-bold text-paper sm:text-4xl">
-          Five disciplines. One engineering standard.
+          Six disciplines. One engineering standard.
         </h2>
       </Reveal>
 

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Globe, Smartphone, Boxes, Bot, TrendingUp, Palette } from "lucide-react";
+import {
+  ArrowUpRight,
+  Globe,
+  Smartphone,
+  Boxes,
+  Bot,
+  TrendingUp,
+  Palette,
+} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -29,7 +37,7 @@ export default function ServicesPage() {
       <Breadcrumbs items={[{ name: "Services", path: "/services" }]} />
       <PageHeader
         eyebrow="Capabilities"
-        title="Engineered systems, across five disciplines."
+        title="Engineered systems, across Six disciplines."
         description="Each service is built on the same standard: custom architecture, fixed scope, and a fixed price — no generic templates."
       />
       <Container className="py-16 sm:py-20">
