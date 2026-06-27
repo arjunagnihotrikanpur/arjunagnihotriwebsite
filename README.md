@@ -4,13 +4,13 @@ Next.js 16 (App Router) + Tailwind CSS v4 + Framer Motion + Firebase.
 
 ## Stack at a glance
 
-| Piece | What it's for |
-|---|---|
-| Next.js (App Router, TypeScript) | Pages, routing, SEO metadata, server actions |
-| Tailwind CSS v4 | Styling — theme tokens live in `src/app/globals.css`, not a config file |
-| Framer Motion | Scroll reveals, mobile menu, accordion animations |
-| Firebase Firestore | Stores inquiry form submissions + blog posts |
-| Firebase Auth | Protects `/admin` (you sign in to manage blog posts) |
+| Piece                            | What it's for                                                           |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| Next.js (App Router, TypeScript) | Pages, routing, SEO metadata, server actions                            |
+| Tailwind CSS v4                  | Styling — theme tokens live in `src/app/globals.css`, not a config file |
+| Framer Motion                    | Scroll reveals, mobile menu, accordion animations                       |
+| Firebase Firestore               | Stores inquiry form submissions + blog posts                            |
+| Firebase Auth                    | Protects `/admin` (you sign in to manage blog posts)                    |
 
 ## Running locally
 
@@ -31,13 +31,13 @@ features live.
 
 You don't need to touch component code to update most content:
 
-| File | Controls |
-|---|---|
-| `src/lib/site-config.ts` | Business name, phone, email, address, social links, service areas, the 5 services list |
-| `src/lib/case-studies.ts` | Portfolio case studies (currently placeholder — swap in real ones) |
-| `src/lib/testimonials.ts` | Homepage testimonials (currently placeholder) |
-| `src/lib/service-details.ts` | Per-service feature bullets + FAQs |
-| `src/lib/location-content.ts` | Per-city page copy (Kanpur/Lucknow/Delhi) |
+| File                          | Controls                                                                               |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| `src/lib/site-config.ts`      | Business name, phone, email, address, social links, service areas, the 5 services list |
+| `src/lib/case-studies.ts`     | Portfolio case studies (currently placeholder — swap in real ones)                     |
+| `src/lib/testimonials.ts`     | Homepage testimonials (currently placeholder)                                          |
+| `src/lib/service-details.ts`  | Per-service feature bullets + FAQs                                                     |
+| `src/lib/location-content.ts` | Per-city page copy (Kanpur/Lucknow/Delhi)                                              |
 
 Design tokens (colors, fonts) live in `src/app/globals.css` under the
 `:root` block — change `--gold`, `--ink`, etc. there to re-theme the whole
@@ -117,9 +117,10 @@ deliberate scope decision to revisit, not an oversight.
 - Canonical URLs on every page.
 
 **Still on you:**
+
 - Set up [Google Search Console](https://search.google.com/search-console),
   verify ownership (paste the verification code into `GOOGLE_SITE_VERIFICATION`),
-  and submit `https://www.arjunagnihotri.com/sitemap.xml`.
+  and submit `https://www.arjunagnihotri.in/sitemap.xml`.
 - Set up a **Google Business Profile** for Kanpur — this matters as much as
   on-site SEO for "web developer in kanpur"-style searches.
 - Replace the placeholder logo: add a real `public/logo.png` (square,

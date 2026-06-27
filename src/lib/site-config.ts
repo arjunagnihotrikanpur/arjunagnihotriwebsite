@@ -5,8 +5,8 @@ export const siteConfig = {
   name: "Arjun Agnihotri",
   brand: "ARJUN AGNIHOTRI",
   tagline: "Systems That Scale",
-  domain: "arjunagnihotri.com",
-  url: "https://www.arjunagnihotri.com",
+  domain: "arjunagnihotri.in",
+  url: "https://www.arjunagnihotri.in",
   description:
     "Web development, app development, custom software, and AI automation for businesses in Kanpur, Lucknow, and Delhi. Engineered systems, not just websites.",
   phone: "+91-7007448965",
@@ -139,6 +139,10 @@ export const services: Service[] = [
     shortName: "Design",
     summary:
       "Logos, brand identity, social media creatives, and print design — visuals that make your business look as serious as the work you actually do.",
-    keywords: ["graphic design services kanpur", "logo design company kanpur", "branding agency kanpur"],
+    keywords: [
+      "graphic design services kanpur",
+      "logo design company kanpur",
+      "branding agency kanpur",
+    ],
   },
 ];
