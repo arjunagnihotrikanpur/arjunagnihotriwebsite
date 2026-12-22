@@ -1,54 +1,82 @@
 import type { MetadataRoute } from "next";
 import { siteConfig, services, serviceAreas } from "@/lib/site-config";
-import { caseStudies } from "@/lib/case-studies";
-import { getPublishedPosts } from "@/lib/posts";
+import { caseStudies } from "@/content/case-studies";
+import { industries, cityServices, areas } from "@/content";
+import { getAllSitePosts } from "@/lib/all-posts";
 
+// Lists every public page for Google. Landing pages (/lp/...) and the admin
+// area are left out on purpose.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const u = (path: string) => `${siteConfig.url}${path}`;
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${siteConfig.url}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteConfig.url}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${siteConfig.url}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${siteConfig.url}/portfolio`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteConfig.url}/locations`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteConfig.url}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${siteConfig.url}/inquiry`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
-    { url: `${siteConfig.url}/privacy-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${siteConfig.url}/terms-of-service`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: u("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: u("/services"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: u("/pricing"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: u("/industries"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: u("/locations"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: u("/portfolio"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: u("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: u("/process"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: u("/faq"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: u("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: u("/inquiry"), lastModified: now, changeFrequency: "yearly", priority: 0.7 },
   ];
 
-  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${siteConfig.url}/services/${service.slug}`,
+  const serviceRoutes: MetadataRoute.Sitemap = services.map((s) => ({
+    url: u(`/services/${s.slug}`),
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.85,
   }));
 
-  const portfolioRoutes: MetadataRoute.Sitemap = caseStudies.map((study) => ({
-    url: `${siteConfig.url}/portfolio/${study.slug}`,
+  const industryRoutes: MetadataRoute.Sitemap = industries.map((i) => ({
+    url: u(`/industries/${i.slug}`),
     lastModified: now,
     changeFrequency: "monthly",
-    priority: 0.7,
+    priority: 0.75,
   }));
 
   const locationRoutes: MetadataRoute.Sitemap = serviceAreas
-    .filter((area) => area.live)
-    .map((area) => ({
-      url: `${siteConfig.url}/locations/${area.slug}`,
+    .filter((a) => a.live)
+    .map((a) => ({
+      url: u(`/locations/${a.slug}`),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     }));
 
+  // The main keyword pages: highest priority after the home page.
+  const cityServiceRoutes: MetadataRoute.Sitemap = cityServices.map((c) => ({
+    url: u(`/${c.slug}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  const areaRoutes: MetadataRoute.Sitemap = areas.map((a) => ({
+    url: u(`/areas/${a.slug}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const portfolioRoutes: MetadataRoute.Sitemap = caseStudies.map((c) => ({
+    url: u(`/portfolio/${c.slug}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
-    const posts = await getPublishedPosts();
-    blogRoutes = posts.map((post) => ({
-      url: `${siteConfig.url}/blog/${post.slug}`,
-      lastModified: new Date(post.updatedAt),
+    const posts = await getAllSitePosts();
+    blogRoutes = posts.map((p) => ({
+      url: u(`/blog/${p.slug}`),
+      lastModified: new Date(p.updatedAt),
       changeFrequency: "monthly" as const,
-      priority: 0.6,
+      priority: 0.65,
     }));
   } catch {
     blogRoutes = [];
@@ -56,9 +84,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
-    ...serviceRoutes,
-    ...portfolioRoutes,
+    ...cityServiceRoutes,
     ...locationRoutes,
+    ...serviceRoutes,
+    ...industryRoutes,
+    ...areaRoutes,
+    ...portfolioRoutes,
     ...blogRoutes,
   ];
 }

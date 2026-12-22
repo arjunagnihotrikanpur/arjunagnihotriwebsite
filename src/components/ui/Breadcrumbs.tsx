@@ -10,21 +10,20 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const full: Crumb[] = [{ name: "Home", path: "/" }, ...items];
 
   return (
-    <div className="border-b border-line">
+    <nav aria-label="Breadcrumb" className="border-b border-line bg-ink-soft/60">
       <JsonLd data={breadcrumbSchema(full)} />
-      <Container className="flex items-center gap-2 py-4 text-xs">
+      <Container className="flex flex-wrap items-center gap-x-2 gap-y-1 py-3 text-[0.8rem]">
         {full.map((crumb, index) => {
           const isLast = index === full.length - 1;
           return (
             <span key={crumb.path} className="flex items-center gap-2">
-              {index > 0 && <ChevronRight className="size-3 text-muted-dim" />}
+              {index > 0 && <ChevronRight className="size-3 text-muted-dim" aria-hidden="true" />}
               {isLast ? (
-                <span className="mono-label text-gold">{crumb.name}</span>
+                <span aria-current="page" className="font-semibold text-gold">
+                  {crumb.name}
+                </span>
               ) : (
-                <Link
-                  href={crumb.path}
-                  className="mono-label text-muted hover:text-paper transition-colors"
-                >
+                <Link href={crumb.path} className="text-muted hover:text-paper transition-colors">
                   {crumb.name}
                 </Link>
               )}
@@ -32,6 +31,6 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           );
         })}
       </Container>
-    </div>
+    </nav>
   );
 }

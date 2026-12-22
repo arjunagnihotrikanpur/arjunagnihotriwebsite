@@ -1,177 +1,163 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Reveal } from "@/components/ui/Reveal";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Faq } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqSchema } from "@/lib/schema";
-import { services } from "@/lib/site-config";
-import { serviceDetails } from "@/lib/service-details";
+import {
+  SectionHeading,
+  FeatureGrid,
+  CheckList,
+  PriceRows,
+  ProcessSteps,
+  RelatedLinks,
+  WithLeadPanel,
+} from "@/components/sections/shared";
+import { services, serviceGroups } from "@/lib/site-config";
+import { allServiceDetails, cityServices, industries } from "@/content";
+import { getPrice } from "@/content/pricing";
+import { serviceSchema } from "@/lib/schema";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const service = services.find((s) => s.slug === slug);
-  const detail = serviceDetails[slug];
-  if (!service || !detail) return {};
+  const detail = allServiceDetails[slug];
+  if (!detail) return {};
   return {
-    // `absolute` bypasses the root layout's "%s | ARJUN AGNIHOTRI" title
-    // template so this renders exactly as written, not with the brand
-    // name appended a second time.
     title: { absolute: detail.metaTitle },
     description: detail.metaDescription,
-    alternates: { canonical: `/services/${service.slug}` },
+    alternates: { canonical: `/services/${slug}` },
   };
 }
 
-export default async function ServiceDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
-  const detail = serviceDetails[slug];
-
+  const detail = allServiceDetails[slug];
   if (!service || !detail) notFound();
 
+  const price = getPrice(service.priceKey);
+  const groupLabel = serviceGroups.find((g) => g.id === service.group)?.label ?? "Services";
+
+  const cityLinks = cityServices
+    .filter((c) => c.serviceSlug === slug)
+    .map((c) => ({ label: c.keyword, href: `/${c.slug}` }));
+  const industryLinks = industries
+    .filter((i) => i.relatedServices.includes(slug))
+    .slice(0, 6)
+    .map((i) => ({ label: `For ${i.name}`, href: `/industries/${i.slug}` }));
   const related = detail.relatedServices
-    .map((relSlug) => services.find((s) => s.slug === relSlug))
-    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+    .map((s) => services.find((x) => x.slug === s))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s))
+    .map((s) => ({ label: s.name, href: `/services/${s.slug}`, note: s.summary }));
 
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: service.name,
+          description: detail.metaDescription,
+          path: `/services/${slug}`,
+          priceFrom: price?.from,
+          priceTo: price?.to,
+        })}
+      />
       <Breadcrumbs
         items={[
           { name: "Services", path: "/services" },
-          { name: service.name, path: `/services/${service.slug}` },
+          { name: service.name, path: `/services/${slug}` },
         ]}
       />
-      <JsonLd data={faqSchema(detail.faqs)} />
+      <PageHeader eyebrow={groupLabel} title={detail.h1} description={detail.heroCopy} ctaLabel={detail.cta.length < 32 ? detail.cta : "Get a Free Quote"} />
 
-      <PageHeader eyebrow={service.shortName} title={detail.h1} description={detail.heroCopy} />
-
-      {/* Early, low-friction CTA — so getting started doesn't require
-          scrolling through the whole page. The sticky header's "Start
-          Project" button covers this too, this just reinforces it. */}
-      <div className="border-b border-line bg-ink-soft">
-        <Container className="flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
-          <p className="text-center text-sm font-medium text-paper sm:text-left">{detail.cta}</p>
-          <Button href="/inquiry" variant="primary" className="shrink-0">
-            Get Started <ArrowRight className="ml-1.5 size-3.5" />
-          </Button>
-        </Container>
-      </div>
-
-      <Container className="py-16 sm:py-20">
-        <Reveal>
-          <h2 className="font-display text-2xl font-bold text-paper sm:text-3xl">
-            How we approach {service.name.toLowerCase()}
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            {detail.bodyCopy}
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {detail.keyPoints.map((point) => (
-              <div key={point} className="flex items-start gap-3 border border-line bg-surface p-4">
-                <Check className="mt-0.5 size-4 shrink-0 text-gold" strokeWidth={2.5} />
-                <span className="text-sm text-paper">{point}</span>
-              </div>
-            ))}
+      <WithLeadPanel place={`service-${slug}`}>
+        <section>
+          <p className="max-w-3xl text-lg leading-relaxed text-paper">{detail.bodyCopy}</p>
+          <div className="mt-8 max-w-3xl">
+            <CheckList items={detail.keyPoints} />
           </div>
-        </Reveal>
-      </Container>
+        </section>
 
-      <div className="border-y border-line bg-ink-soft">
-        <Container className="py-16 sm:py-20">
-          <Reveal>
-            <h2 className="font-display text-2xl font-bold text-paper sm:text-3xl">
-              What’s included
-            </h2>
-          </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {detail.features.map((feature, index) => (
-              <Reveal key={feature.title} delay={index * 0.06}>
-                <div className="h-full border border-line bg-ink p-7">
-                  <h3 className="font-display text-xl font-bold text-paper">{feature.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{feature.body}</p>
+        <section>
+          <SectionHeading eyebrow="Why it works" title="What makes this service different" />
+          <div className="mt-8">
+            <FeatureGrid items={detail.features} />
+          </div>
+        </section>
+
+        {(detail.whoIsItFor || detail.youGet) && (
+          <section className="grid gap-6 md:grid-cols-2">
+            {detail.whoIsItFor && (
+              <div className="card p-6">
+                <h2 className="font-display text-xl font-bold text-paper">Who is this for?</h2>
+                <div className="mt-4">
+                  <CheckList items={detail.whoIsItFor} />
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </div>
-
-      <Container className="py-16 sm:py-20">
-        <Reveal>
-          <h2 className="font-display text-2xl font-bold text-paper sm:text-3xl">
-            Related services
-          </h2>
-        </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {related.map((relService, index) => (
-            <Reveal key={relService.slug} delay={index * 0.06}>
-              <Link
-                href={`/services/${relService.slug}`}
-                className="group flex h-full flex-col justify-between border border-line bg-surface p-6 transition-colors hover:border-gold-dim"
-              >
-                <div>
-                  <h3 className="font-display text-lg font-bold text-paper">
-                    {relService.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{relService.summary}</p>
-                </div>
-                <span className="mono-label mt-5 inline-flex items-center gap-1.5 text-gold opacity-0 transition-opacity group-hover:opacity-100">
-                  Learn more <ArrowUpRight className="size-3.5" />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-
-      <div className="border-t border-line bg-ink-soft">
-        <Container className="py-16 sm:py-20">
-          <Reveal>
-            <h2 className="font-display text-2xl font-bold text-paper sm:text-3xl">
-              Common questions about {service.name.toLowerCase()}
-            </h2>
-          </Reveal>
-          <div className="mt-8 max-w-3xl space-y-8">
-            {detail.faqs.map((faq) => (
-              <div key={faq.question}>
-                <h3 className="font-display text-lg font-bold text-paper">{faq.question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{faq.answer}</p>
               </div>
-            ))}
-          </div>
-        </Container>
-      </div>
+            )}
+            {detail.youGet && (
+              <div className="card p-6">
+                <h2 className="font-display text-xl font-bold text-paper">What you get</h2>
+                <div className="mt-4">
+                  <CheckList items={detail.youGet} />
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
-      <Container className="py-16 text-center sm:py-20">
-        <Reveal>
-          <h2 className="text-balance mx-auto max-w-2xl font-display text-3xl font-bold text-paper sm:text-4xl">
-            {detail.cta}
-          </h2>
-          <div className="mt-8 flex justify-center">
-            <Button href="/inquiry">Start a Project</Button>
+        <section>
+          <SectionHeading
+            eyebrow="Price and time"
+            title={`How much does ${service.shortName === service.name ? service.name.toLowerCase() : service.name.toLowerCase()} cost?`}
+            body="This is the usual price range. Your fixed price depends on pages, features and design. You get it in writing after a free call."
+          />
+          <div className="mt-6">
+            <PriceRows keys={[service.priceKey]} />
           </div>
-        </Reveal>
-      </Container>
+          {(detail.timeline || detail.techUsed) && (
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {detail.timeline && (
+                <div className="card p-5">
+                  <p className="mono-label text-gold">Time needed</p>
+                  <p className="mt-2 text-[0.97rem] text-paper">{detail.timeline}</p>
+                </div>
+              )}
+              {detail.techUsed && (
+                <div className="card p-5">
+                  <p className="mono-label text-gold">Technology</p>
+                  <p className="mt-2 text-[0.97rem] text-paper">{detail.techUsed.join(" · ")}</p>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
+        <section>
+          <SectionHeading eyebrow="How it works" title="From first call to launch" />
+          <div className="mt-8">
+            <ProcessSteps />
+          </div>
+        </section>
+
+        <section>
+          <SectionHeading eyebrow="Questions" title="Common questions" />
+          <div className="mt-8">
+            <Faq items={detail.faqs} />
+          </div>
+        </section>
+
+        <section className="space-y-10">
+          <RelatedLinks title="Related services" links={related} />
+          <RelatedLinks title="Find this service in your city" links={cityLinks} />
+          <RelatedLinks title="Made for your business type" links={industryLinks} />
+        </section>
+      </WithLeadPanel>
     </>
   );
 }

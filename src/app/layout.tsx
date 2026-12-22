@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { organizationSchema, localBusinessSchema } from "@/lib/schema";
+import { organizationSchema, localBusinessSchema, websiteSchema } from "@/lib/schema";
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/seo/GoogleTagManager";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { ChromeGate } from "@/components/ui/ChromeGate";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { MobileActionBar } from "@/components/ui/MobileActionBar";
 import { themeInitScript } from "@/lib/theme-script";
@@ -14,8 +16,7 @@ import { themeInitScript } from "@/lib/theme-script";
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -26,26 +27,30 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-mono-plex",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Hindi (Devanagari) font — used only for small Hindi accents.
+const devanagari = Noto_Sans_Devanagari({
+  variable: "--font-devanagari",
+  subsets: ["devanagari"],
+  weight: ["500", "700"],
   display: "swap",
+  preload: false,
 });
+
+const defaultTitle = "Website Developer in Kanpur & Delhi | Arjun Agnihotri";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.brand} — Web, App & AI Systems for Kanpur Businesses`,
-    template: `%s | ${siteConfig.brand}`,
+    default: defaultTitle,
+    template: `%s | ${siteConfig.displayName}`,
   },
   description: siteConfig.description,
   keywords: [
-    "web developer in kanpur",
-    "app developer in kanpur",
-    "ai solutions expert in kanpur",
-    "software developer kanpur",
-    "web development lucknow",
+    "website development in kanpur",
+    "app development in kanpur",
+    "web development company in kanpur",
+    "software development in kanpur",
+    "website developer in delhi",
   ],
   authors: [{ name: siteConfig.founder, url: siteConfig.url }],
   creator: siteConfig.founder,
@@ -56,13 +61,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteConfig.url,
-    siteName: siteConfig.brand,
-    title: `${siteConfig.brand} — Systems That Scale`,
+    siteName: siteConfig.displayName,
+    title: defaultTitle,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.brand} — Systems That Scale`,
+    title: defaultTitle,
     description: siteConfig.description,
   },
   robots: {
@@ -82,6 +87,15 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbf6ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#14121c" },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -91,18 +105,28 @@ export default function RootLayout({
     <html
       lang="en-IN"
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${jakarta.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${jakarta.variable} ${devanagari.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <GoogleTagManager />
       </head>
-      <body className="min-h-full flex flex-col bg-ink">
+      <body className="flex min-h-full flex-col bg-ink">
         <GoogleTagManagerNoScript />
-        <JsonLd data={[organizationSchema(), localBusinessSchema()]} />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <JsonLd data={[organizationSchema(), localBusinessSchema(), websiteSchema()]} />
+        {/* Google Ads landing pages (/lp/...) have their own simple header. */}
+        <ChromeGate hideOn={["/lp"]}>
+          <Header />
+        </ChromeGate>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <ChromeGate hideOn={["/admin", "/lp", "/inquiry"]}>
+          <CtaBand />
+        </ChromeGate>
+        <ChromeGate hideOn={["/lp"]}>
+          <Footer />
+        </ChromeGate>
         <WhatsAppButton />
         <MobileActionBar />
       </body>

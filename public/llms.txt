@@ -1,29 +1,46 @@
 # Arjun Agnihotri
 
-> Arjun Agnihotri builds web development, app development, custom software, and AI automation systems for businesses in Kanpur, Lucknow, and Delhi, India. Engineering-led approach: custom architecture, fixed-scope pricing, direct access to the engineer building the system.
+> Arjun Agnihotri is a freelance website, mobile app and custom software developer based in Kanpur, Uttar Pradesh, India. He serves businesses in Kanpur, Delhi NCR, Lucknow and across India, mostly online. Fixed prices in rupees (websites from ₹15,000), direct access to the developer, Hindi and English.
 
-## Services
+## Main pages
 
-- [Web Development](https://www.arjunagnihotri.com/services/web-development): Server-rendered, SEO-optimized websites built on Next.js.
-- [App Development](https://www.arjunagnihotri.com/services/app-development): Native and cross-platform mobile apps for iOS and Android.
-- [Custom Software Solutions](https://www.arjunagnihotri.com/services/custom-software-solutions): ERP, internal tools, and business-logic systems.
-- [AI Automation & AI Solutions](https://www.arjunagnihotri.com/services/ai-automation): Automated workflows, internal copilots, and document/data pipelines.
-- [SEO & Brand Boost](https://www.arjunagnihotri.com/services/seo-brand-boost): Technical SEO and local search engineering.
-- [Graphic Design](https://www.arjunagnihotri.com/services/graphic-design): Logo design, brand identity, social media creatives, and print design.
+- [Home](https://www.arjunagnihotri.in/)
+- [Services](https://www.arjunagnihotri.in/services): business websites, online stores, web apps, Android and iOS apps, CRM, ERP, custom software, AI automation, SEO, hosting, maintenance, design.
+- [Pricing](https://www.arjunagnihotri.in/pricing): price ranges in rupees for every service.
+- [Industries](https://www.arjunagnihotri.in/industries): websites for schools, hospitals, real estate, restaurants, manufacturers, finance, news, coaching institutes, retail, hotels, professionals and logistics.
+- [Our work](https://www.arjunagnihotri.in/portfolio)
+- [How I work](https://www.arjunagnihotri.in/process)
+- [FAQ](https://www.arjunagnihotri.in/faq)
+- [Blog](https://www.arjunagnihotri.in/blog)
+- [Contact / free quote](https://www.arjunagnihotri.in/inquiry)
 
-## Locations Served
+## Kanpur
 
-- [Kanpur](https://www.arjunagnihotri.com/locations/kanpur) — primary base of operations.
-- [Lucknow](https://www.arjunagnihotri.com/locations/lucknow)
-- [Delhi](https://www.arjunagnihotri.com/locations/delhi)
+- [Website Developer in Kanpur](https://www.arjunagnihotri.in/website-developer-kanpur)
+- [Web Development Company in Kanpur](https://www.arjunagnihotri.in/web-development-company-kanpur)
+- [Website Designing Company in Kanpur](https://www.arjunagnihotri.in/website-designing-company-kanpur)
+- [Custom Website Development in Kanpur](https://www.arjunagnihotri.in/custom-website-development-kanpur)
+- [Ecommerce Website Development in Kanpur](https://www.arjunagnihotri.in/ecommerce-website-development-kanpur)
+- [Android App Development in Kanpur](https://www.arjunagnihotri.in/android-app-development-kanpur)
+- [Custom Software Development in Kanpur](https://www.arjunagnihotri.in/custom-software-development-kanpur)
+- [Website Development Services in Kanpur](https://www.arjunagnihotri.in/website-development-services-kanpur)
 
-## Other Resources
+## Delhi NCR
 
-- [Portfolio / Case Studies](https://www.arjunagnihotri.com/portfolio)
-- [Blog](https://www.arjunagnihotri.com/blog)
-- [Start a Project / Contact](https://www.arjunagnihotri.com/inquiry)
+- [Website Developer in Delhi](https://www.arjunagnihotri.in/website-developer-delhi)
+- [Web Development Company in Delhi](https://www.arjunagnihotri.in/web-development-company-delhi)
+- [Website Designing Company in Delhi](https://www.arjunagnihotri.in/website-designing-company-delhi)
+- [Ecommerce Website Development in Delhi](https://www.arjunagnihotri.in/ecommerce-website-development-delhi)
+- [Android App Development in Delhi](https://www.arjunagnihotri.in/android-app-development-delhi)
+- [Custom Software Development in Delhi](https://www.arjunagnihotri.in/custom-software-development-delhi)
+
+## Locations
+
+- [Kanpur](https://www.arjunagnihotri.in/locations/kanpur) (home city)
+- [Delhi](https://www.arjunagnihotri.in/locations/delhi) (served online)
+- [Lucknow](https://www.arjunagnihotri.in/locations/lucknow)
 
 ## Contact
 
-- Phone: +91-7007448965
+- Phone / WhatsApp: +91-7007448965
 - Email: arjunagnihotri14a@gmail.com

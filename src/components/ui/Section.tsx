@@ -12,10 +12,10 @@ export function Section({
   id?: string;
 }) {
   const bg =
-    variant === "surface" ? "bg-ink-soft" : variant === "gold" ? "bg-gold" : "bg-ink";
+    variant === "surface" ? "bg-ink-soft" : variant === "gold" ? "bg-gold text-on-gold" : "bg-ink";
 
   return (
-    <section id={id} className={cn("py-20 sm:py-28", bg, className)}>
+    <section id={id} className={cn("py-16 sm:py-24", bg, className)}>
       {children}
     </section>
   );

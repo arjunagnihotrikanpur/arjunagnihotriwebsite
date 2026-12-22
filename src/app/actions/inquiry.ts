@@ -3,20 +3,24 @@
 import { z } from "zod";
 import { getAdminDb, firebaseConfigured } from "@/lib/firebase/admin";
 
+// NOTE: Both actions write to the SAME Firestore collection ("inquiries") with
+// the SAME fields as before. The only change is one extra optional field,
+// "source" (which page / ad the lead came from). Old records are unaffected.
+
 const inquirySchema = z.object({
-  name: z.string().trim().min(2, "Enter your full name.").max(120),
-  email: z.string().trim().email("Enter a valid email address."),
+  name: z.string().trim().min(2, "Please enter your full name.").max(120),
+  email: z.string().trim().email("Please enter a valid email address."),
   phone: z
     .string()
     .trim()
-    .min(7, "Enter a valid phone number.")
+    .min(7, "Please enter a valid phone number.")
     .max(20)
     .optional()
     .or(z.literal("")),
-  service: z.string().trim().min(1, "Select a service."),
-  budget: z.string().trim().min(1, "Select a budget range."),
-  city: z.string().trim().min(1, "Select your city."),
-  details: z.string().trim().min(10, "Add a few details about your project.").max(2000),
+  service: z.string().trim().min(1, "Please select a service."),
+  budget: z.string().trim().min(1, "Please select a budget range."),
+  city: z.string().trim().min(1, "Please select your city."),
+  details: z.string().trim().min(10, "Please add a few details about your project.").max(2000),
 });
 
 export type InquiryFormState = {
@@ -24,6 +28,12 @@ export type InquiryFormState = {
   message?: string;
   fieldErrors?: Partial<Record<keyof z.infer<typeof inquirySchema>, string>>;
 };
+
+function cleanSource(value: FormDataEntryValue | null): string {
+  return String(value ?? "")
+    .trim()
+    .slice(0, 300);
+}
 
 export async function submitInquiry(
   _prevState: InquiryFormState,
@@ -38,6 +48,7 @@ export async function submitInquiry(
     city: String(formData.get("city") ?? ""),
     details: String(formData.get("details") ?? ""),
   };
+  const source = cleanSource(formData.get("source"));
 
   const parsed = inquirySchema.safeParse(raw);
 
@@ -64,7 +75,7 @@ export async function submitInquiry(
     return {
       status: "error",
       message:
-        "This form isn't fully connected yet — Firebase setup is pending. Please email or call directly for now.",
+        "This form is not fully connected yet. Please call or WhatsApp us directly for now.",
     };
   }
 
@@ -73,15 +84,19 @@ export async function submitInquiry(
     await db!.collection("inquiries").add({
       ...parsed.data,
       leadType: "full",
+      ...(source ? { source } : {}),
       createdAt: new Date().toISOString(),
       status: "new",
     });
-    return { status: "success", message: "Thanks — we'll be in touch within one business day." };
+    return {
+      status: "success",
+      message: "Thank you! I will call or message you within one business day.",
+    };
   } catch (error) {
     console.error("[inquiry] Failed to write to Firestore:", error);
     return {
       status: "error",
-      message: "Something went wrong submitting the form. Please try again or email us directly.",
+      message: "Something went wrong. Please try again, or call / WhatsApp us directly.",
     };
   }
 }
@@ -91,8 +106,8 @@ export async function submitInquiry(
 // it shows up in the same /admin inquiry list, just tagged differently.
 
 const quickContactSchema = z.object({
-  name: z.string().trim().min(2, "Enter your name.").max(120),
-  phone: z.string().trim().min(7, "Enter a valid phone number.").max(20),
+  name: z.string().trim().min(2, "Please enter your name.").max(120),
+  phone: z.string().trim().min(7, "Please enter a valid phone number.").max(20),
 });
 
 export type QuickContactState = {
@@ -109,6 +124,7 @@ export async function submitQuickContact(
     name: String(formData.get("name") ?? ""),
     phone: String(formData.get("phone") ?? ""),
   };
+  const source = cleanSource(formData.get("source"));
 
   const parsed = quickContactSchema.safeParse(raw);
 
@@ -132,7 +148,7 @@ export async function submitQuickContact(
     );
     return {
       status: "error",
-      message: "This form isn't fully connected yet. Please call or WhatsApp directly for now.",
+      message: "This form is not fully connected yet. Please call or WhatsApp us directly for now.",
     };
   }
 
@@ -147,10 +163,11 @@ export async function submitQuickContact(
       city: "",
       details: "(Quick contact — requested a callback, no details given)",
       leadType: "quick",
+      ...(source ? { source } : {}),
       createdAt: new Date().toISOString(),
       status: "new",
     });
-    return { status: "success", message: "Got it — we'll call you back shortly." };
+    return { status: "success", message: "Thank you! I will call you back shortly." };
   } catch (error) {
     console.error("[quick-contact] Failed to write to Firestore:", error);
     return {

@@ -1,164 +1,129 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { ChevronDown, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { siteConfig, services } from "@/lib/site-config";
-import { cn } from "@/lib/utils";
+import { MobileMenu } from "@/components/ui/MobileMenu";
+import { siteConfig } from "@/lib/site-config";
+import { serviceMenu, industryMenu, locationMenu, mainLinks } from "@/lib/nav";
 
-const navLinks = [
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Locations", href: "/locations" },
-  { label: "Blog", href: "/blog" },
-];
-
+// Server component. Dropdowns open on hover or keyboard focus using CSS only,
+// so the header adds almost no JavaScript.
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-
-  // Lock body scroll while mobile drawer is open
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  const closeDrawer = () => setOpen(false);
-
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-md">
-      <Container className="flex h-20 items-center justify-between">
-        <Link
-          href="/"
-          className="font-display text-lg sm:text-xl font-bold tracking-wide text-paper hover:text-gold transition-colors"
-        >
-          {siteConfig.brand}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[70] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold"
+      >
+        Skip to content
+      </a>
+      <Container className="flex h-[68px] items-center justify-between gap-6">
+        <Link href="/" className="flex items-center gap-2.5" aria-label={`${siteConfig.displayName} home`}>
+          <span className="relative flex size-9 items-center justify-center rounded-full bg-gold font-display text-lg font-bold text-on-gold">
+            A
+            <span className="absolute -right-0.5 -top-0.5 size-2.5 rotate-45 bg-marigold ring-2 ring-ink" aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block font-display text-[1.05rem] font-bold text-paper">{siteConfig.displayName}</span>
+            <span className="hidden whitespace-nowrap text-[0.7rem] font-semibold text-muted sm:block">Web &amp; App Developer · Kanpur</span>
+          </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-8">
-          <div
-            className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
-          >
-            <Link
-              href="/services"
-              className="mono-label flex items-center gap-1.5 text-paper hover:text-gold transition-colors"
-            >
-              Services
-              <ChevronDown className="size-3.5" aria-hidden="true" />
-            </Link>
-            <AnimatePresence>
-              {servicesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute left-1/2 top-full -translate-x-1/2 pt-3 w-72"
-                >
-                  <div className="border border-line bg-surface p-2 shadow-2xl shadow-black/40">
-                    {services.map((service) => (
-                      <Link
-                        key={service.slug}
-                        href={`/services/${service.slug}`}
-                        className="block px-4 py-3 text-sm text-paper hover:bg-surface-alt hover:text-gold transition-colors"
-                      >
-                        {service.name}
-                      </Link>
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <Dropdown label="Services" href="/services" wide>
+            <div className="grid grid-cols-3 gap-x-8 gap-y-5">
+              {serviceMenu.map((group) => (
+                <div key={group.label}>
+                  <p className="mono-label mb-2 text-gold">{group.label}</p>
+                  <ul className="space-y-1.5">
+                    {group.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="text-sm text-paper hover:text-gold">
+                          {l.label}
+                        </Link>
+                      </li>
                     ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="mono-label text-paper hover:text-gold transition-colors"
-            >
-              {link.label}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Dropdown>
+          <Dropdown label="Industries" href="/industries" wide>
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-2">
+              {industryMenu.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-paper hover:text-gold">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Dropdown>
+          <Dropdown label="Cities" href="/locations">
+            <ul className="space-y-2">
+              {locationMenu.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-paper hover:text-gold">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Dropdown>
+          {mainLinks.map((l) => (
+            <Link key={l.href} href={l.href} className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-paper transition-colors hover:text-gold">
+              {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2">
+        <div className="hidden items-center gap-3 lg:flex">
+          <a href={`tel:${siteConfig.phone}`} className="hidden items-center gap-2 whitespace-nowrap text-sm font-semibold text-paper hover:text-gold 2xl:flex">
+            <Phone className="size-4 text-gold" aria-hidden="true" />
+            {siteConfig.phoneDisplay}
+          </a>
           <ThemeToggle />
           <Link
             href="/inquiry"
-            className="mono-label inline-flex items-center bg-gold px-6 py-3 text-ink hover:bg-gold-bright transition-colors"
+            className="whitespace-nowrap rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-on-gold transition-colors hover:bg-gold-bright"
           >
-            Start Project
+            Free Quote
           </Link>
         </div>
 
-        {/* Mobile toggle */}
-        <div className="flex items-center gap-1 lg:hidden">
-          <ThemeToggle />
-          <button
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="p-2 text-paper hover:text-gold transition-colors"
-          >
-            {open ? <X className="size-6" /> : <Menu className="size-6" />}
-          </button>
-        </div>
+        <MobileMenu services={serviceMenu} industries={industryMenu} locations={locationMenu} main={mainLinks} />
       </Container>
-
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="lg:hidden overflow-hidden border-b border-line bg-ink"
-          >
-            <Container className="flex flex-col py-6 gap-1">
-              <p className="mono-label text-muted px-1 pb-2">Services</p>
-              {services.map((service) => (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  onClick={closeDrawer}
-                  className="px-1 py-3 text-paper hover:text-gold transition-colors border-b border-line/60"
-                >
-                  {service.name}
-                </Link>
-              ))}
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeDrawer}
-                  className={cn(
-                    "px-1 py-3 text-paper hover:text-gold transition-colors border-b border-line/60",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                href="/inquiry"
-                onClick={closeDrawer}
-                className="mono-label mt-4 inline-flex items-center justify-center bg-gold px-6 py-4 text-ink"
-              >
-                Start Project
-              </Link>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
+  );
+}
+
+function Dropdown({
+  label,
+  href,
+  wide,
+  children,
+}: {
+  label: string;
+  href: string;
+  wide?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="group relative">
+      <Link
+        href={href}
+        className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-paper transition-colors hover:text-gold"
+      >
+        {label}
+        <ChevronDown className="size-3.5 text-muted transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
+      </Link>
+      <div
+        className={`invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
+          wide ? "w-[640px]" : "w-[300px]"
+        }`}
+      >
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-xl">{children}</div>
+      </div>
+    </div>
   );
 }

@@ -15,7 +15,7 @@ export default async function TwitterImage() {
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "flex-start",
-          backgroundColor: "#0b0b0d",
+          backgroundColor: "#14121c",
           padding: "80px",
           position: "relative",
         }}
@@ -28,40 +28,40 @@ export default async function TwitterImage() {
             right: 0,
             bottom: 0,
             backgroundImage:
-              "radial-gradient(circle at 85% 15%, rgba(227,179,65,0.22) 0%, transparent 55%)",
+              "radial-gradient(circle at 85% 15%, rgba(242,163,58,0.28) 0%, transparent 55%)",
           }}
         />
         <p
           style={{
             fontSize: 26,
             letterSpacing: 4,
-            color: "#e3b341",
+            color: "#f2a33a",
             textTransform: "uppercase",
             margin: 0,
           }}
         >
-          Kanpur · Lucknow · Delhi
+          Kanpur · Delhi · All India
         </p>
         <h1
           style={{
             fontSize: 76,
-            color: "#f4f1e8",
+            color: "#f6efe0",
             fontWeight: 700,
             margin: "24px 0 0 0",
             lineHeight: 1.1,
             maxWidth: 980,
           }}
         >
-          {siteConfig.brand}
+          {siteConfig.displayName}
         </h1>
         <p
           style={{
             fontSize: 32,
-            color: "#948f82",
+            color: "#a8a3b8",
             margin: "20px 0 0 0",
           }}
         >
-          Systems That Scale — Web · App · AI
+          Website & App Developer · Fixed Prices
         </p>
       </div>
     ),

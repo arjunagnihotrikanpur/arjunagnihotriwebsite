@@ -165,3 +165,41 @@ deliberate scope decision to revisit, not an oversight.
   actual craft/industrial heritage (e.g. Kanpur's leather/textile export
   history) plus a geometric jali-lattice divider — edit copy in
   `src/lib/location-content.ts`.
+
+---
+
+# SEO + Google Ads upgrade (Nov 2026): how to run and edit
+
+## Where to edit things (no coding needed for most changes)
+
+| What                                                                | File                                                                                   |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Phone, email, name, "20+ websites"                                  | `src/lib/site-config.ts`                                                               |
+| **All prices** (every page updates)                                 | `src/content/pricing.ts`                                                               |
+| Service pages (18)                                                  | `src/lib/service-details.ts`, `src/content/services-extra-a.ts`, `services-extra-b.ts` |
+| Kanpur / Delhi keyword pages (16)                                   | `src/content/city-services-kanpur.ts`, `city-services-delhi.ts`                        |
+| Area pages (16)                                                     | `src/content/areas.ts`                                                                 |
+| Industry pages (12)                                                 | `src/content/industries.ts`                                                            |
+| City pages                                                          | `src/content/locations.ts`                                                             |
+| Portfolio (add real names/links/screenshots with client permission) | `src/content/case-studies.ts`                                                          |
+| Blog posts written in code                                          | `src/content/blog-a.ts`, `blog-b.ts` (new posts can still be added from `/admin`)      |
+| **Google Ads landing pages**                                        | `src/content/landing-pages.ts`                                                         |
+
+## Google Ads setup
+
+1. Put your GTM id in the environment: `NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX` (same as before).
+2. In GTM create Custom Event triggers for: `generate_lead` (form sent), `phone_click`, `whatsapp_click`.
+3. Create a Google Ads conversion tag for each trigger. Count `generate_lead` as the main conversion.
+4. Send ad traffic to `/lp/website-development-kanpur`, `/lp/website-development-delhi`, `/lp/app-development`, `/lp/ecommerce-website`. These pages have no menu, load fast, and are `noindex` (so they never compete with your SEO pages).
+5. Each lead saved in Firestore now also has a `source` field (page + utm / gclid), so you can see which ad or page brought it.
+
+## SEO setup after deploy
+
+1. Add the site in Google Search Console, set `GOOGLE_SITE_VERIFICATION`, and submit `/sitemap.xml`.
+2. Create / verify your Google Business Profile (Kanpur). Use the same name, phone and city as `site-config.ts`.
+3. Ask happy clients for Google reviews. Only after you have real reviews, show them on the site.
+4. Keep adding blog posts (`/admin`). Aim for several per week.
+
+## Database safety
+
+Firebase files, the admin panel, login and the `inquiries` / `posts` collections were NOT changed. The only data change is one optional new field, `source`, on new enquiries. Old records are unaffected.

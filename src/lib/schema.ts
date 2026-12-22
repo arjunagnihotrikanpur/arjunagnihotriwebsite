@@ -95,3 +95,66 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    url: siteConfig.url,
+    name: siteConfig.displayName,
+    inLanguage: "en-IN",
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
+export function serviceSchema(opts: {
+  name: string;
+  description: string;
+  path: string;
+  city?: string;
+  priceFrom?: number;
+  priceTo?: number;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: opts.name,
+    description: opts.description,
+    url: `${siteConfig.url}${opts.path}`,
+    provider: { "@id": `${siteConfig.url}/#localbusiness` },
+    areaServed: opts.city
+      ? { "@type": "City", name: opts.city }
+      : { "@type": "Country", name: "India" },
+    ...(opts.priceFrom
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "INR",
+            lowPrice: opts.priceFrom,
+            ...(opts.priceTo ? { highPrice: opts.priceTo } : {}),
+          },
+        }
+      : {}),
+  };
+}
+
+export function articleSchema(opts: {
+  title: string;
+  description: string;
+  path: string;
+  datePublished: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: opts.title,
+    description: opts.description,
+    mainEntityOfPage: `${siteConfig.url}${opts.path}`,
+    datePublished: opts.datePublished,
+    dateModified: opts.datePublished,
+    author: { "@type": "Person", name: siteConfig.founder },
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+    inLanguage: "en-IN",
+  };
+}

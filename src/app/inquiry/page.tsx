@@ -3,76 +3,76 @@ import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Reveal } from "@/components/ui/Reveal";
+import { ContactLinks } from "@/components/ui/ContactLinks";
 import { InquiryForm } from "@/components/sections/InquiryForm";
 import { QuickContactForm } from "@/components/sections/QuickContactForm";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, services } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Start a Project — Get a Quote",
+  title: { absolute: "Get a Free Quote for Your Website or App | Arjun Agnihotri" },
   description:
-    "Tell us about your web, app, or AI project. Get a fixed-scope quote from Arjun Agnihotri, serving Kanpur, Lucknow, and Delhi.",
+    "Tell me about your website, app or software project. Get a fixed price in writing, usually within one business day. Kanpur, Delhi and all India.",
   alternates: { canonical: "/inquiry" },
 };
 
-export default function InquiryPage() {
+export default async function InquiryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
+  const { service } = await searchParams;
+  // ?service=android-app-development pre-selects that service in the form.
+  const defaultService = services.find((s) => s.slug === service)?.name ?? "";
+
   return (
     <>
-      <Breadcrumbs items={[{ name: "Inquiry", path: "/inquiry" }]} />
+      <Breadcrumbs items={[{ name: "Contact", path: "/inquiry" }]} />
       <PageHeader
-        eyebrow="Start a Project"
-        title="Tell us what you're building."
-        description="Share a few details below and you'll hear back within one business day with next steps and a realistic timeline."
+        eyebrow="Contact"
+        title="Tell me about your project"
+        description="Fill the form below. I will call or message you within one business day with next steps and a fixed price."
+        cta={false}
       />
 
-      <Container className="grid grid-cols-1 gap-12 py-16 sm:py-20 lg:grid-cols-3">
+      <Container className="grid grid-cols-1 gap-12 py-14 sm:py-20 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Reveal>
-            <InquiryForm />
+            <InquiryForm defaultService={defaultService} />
           </Reveal>
         </div>
 
         <div className="space-y-6 lg:col-span-1">
           <Reveal delay={0.05}>
-            <div className="border border-gold-dim bg-surface p-7">
-              <p className="mono-label text-gold">Prefer a Quick Callback?</p>
-              <p className="mt-3 mb-4 text-sm leading-relaxed text-muted">
-                Leave your name and number — no need to fill out the full form.
+            <div className="card border-gold-dim p-6">
+              <p className="font-display text-xl font-bold text-paper">Prefer a quick callback?</p>
+              <p className="mb-4 mt-2 text-sm leading-relaxed text-muted">
+                Leave only your name and number. No long form.
               </p>
-              <QuickContactForm />
+              <QuickContactForm place="inquiry-page" />
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="border border-line bg-surface p-7">
-              <p className="mono-label text-gold">How It Works</p>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                We reply to every inquiry within one business day. If it’s a fit,
-                we’ll set up a short call to scope the project before sending a
-                fixed quote — no pressure, no obligation.
-              </p>
+            <div className="card p-6">
+              <p className="font-display text-xl font-bold text-paper">What happens next?</p>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-gold">
+                <li>I reply within one business day.</li>
+                <li>We have a free 20 to 30 minute call.</li>
+                <li>You get a fixed price in writing. No pressure.</li>
+              </ol>
             </div>
           </Reveal>
 
           <Reveal delay={0.16}>
-            <div className="border border-line bg-surface p-7">
-              <p className="mono-label text-gold">Direct Contact</p>
-              <div className="mt-4 space-y-3 text-sm">
-                <a
-                  href={`tel:${siteConfig.phone}`}
-                  className="block text-paper hover:text-gold transition-colors"
-                >
-                  {siteConfig.phoneDisplay}
-                </a>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="block break-all text-paper hover:text-gold transition-colors"
-                >
-                  {siteConfig.email}
-                </a>
-                <p className="text-muted">
-                  {siteConfig.address.locality}, {siteConfig.address.region}, India
-                </p>
-              </div>
+            <div className="card p-6">
+              <p className="font-display text-xl font-bold text-paper">Talk to me directly</p>
+              <ContactLinks place="inquiry-direct" className="mt-4 flex-col !items-start" />
+              <a href={`mailto:${siteConfig.email}`} className="mt-3 block break-all text-sm font-semibold text-paper hover:text-gold">
+                {siteConfig.email}
+              </a>
+              <p className="mt-3 text-sm text-muted">
+                {siteConfig.address.locality}, {siteConfig.address.region}. Hindi and English.
+              </p>
             </div>
           </Reveal>
         </div>
