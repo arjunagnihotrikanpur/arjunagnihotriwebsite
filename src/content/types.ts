@@ -120,6 +120,14 @@ export type CaseStudyEntry = {
   problem: string;
   solution: string;
   techStack: string[];
+  /** Client name, only if the client allows it. */
+  client?: string;
+  /** Live website link, only if the client allows it. */
+  url?: string;
+  /** What you delivered, e.g. "Website + mobile app". */
+  deliverable?: string;
+  /** File name base in public/portfolio, e.g. "khannapolyrib" -> khannapolyrib-1.png, khannapolyrib-2.png */
+  imageBase?: string;
   /** Facts about what was built — NOT invented metrics. */
   highlights: string[];
 };
