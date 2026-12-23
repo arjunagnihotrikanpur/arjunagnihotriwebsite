@@ -11,6 +11,7 @@ import {
   CitiesBlock,
   LatestPosts,
 } from "@/components/sections/HomeSections";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Container } from "@/components/ui/Container";
 import { Faq } from "@/components/ui/Faq";
 import { getAllSitePosts } from "@/lib/all-posts";
@@ -80,11 +81,15 @@ export default async function HomePage() {
       <IndustriesGrid />
       <ProcessBlock />
       <WorkHighlights />
+      <Testimonials />
       <CitiesBlock />
       <LatestPosts posts={posts} />
       <section className="bg-ink py-16 sm:py-24">
         <Container className="max-w-3xl">
-          <SectionHeading eyebrow="Common questions" title="Questions people ask before they start" />
+          <SectionHeading
+            eyebrow="Common questions"
+            title="Questions people ask before they start"
+          />
           <div className="mt-8">
             <Faq items={homeFaqs} />
           </div>
